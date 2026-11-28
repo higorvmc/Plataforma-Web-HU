@@ -34,3 +34,25 @@ export async function api<T = unknown>(metodo: string, caminho: string, corpo?: 
 
   return dados as T;
 }
+
+// Baixa um arquivo que exige login (um link comum não envia o token)
+export async function baixarArquivo(caminho: string, nomeDoArquivo: string): Promise<void> {
+  const token = lerToken();
+  const resposta = await fetch(URL_API + caminho, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+
+  if (!resposta.ok) {
+    const dados = await resposta.json().catch(() => ({}));
+    throw new Error(dados.mensagem ?? "Não foi possível baixar o arquivo.");
+  }
+
+  const endereco = URL.createObjectURL(await resposta.blob());
+  const link = document.createElement("a");
+  link.href = endereco;
+  link.download = nomeDoArquivo;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(endereco);
+}
