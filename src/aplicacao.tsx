@@ -12,6 +12,7 @@ import PaginaUsuarios from "./paginas/pagina-usuarios";
 import PaginaCatalogo from "./paginas/pagina-catalogo";
 import PaginaAtendimentos from "./paginas/pagina-atendimentos";
 import PaginaInteracoes from "./paginas/pagina-interacoes";
+import PaginaRelatorios from "./paginas/pagina-relatorios";
 
 // RN01: só entra nas telas quem estiver logado
 function AreaRestrita() {
@@ -60,6 +61,14 @@ export default function Aplicacao() {
               element={
                 <SomenteChefe>
                   <PaginaInteracoes />
+                </SomenteChefe>
+              }
+            />
+            <Route
+              path="/relatorios"
+              element={
+                <SomenteChefe>
+                  <PaginaRelatorios />
                 </SomenteChefe>
               }
             />
