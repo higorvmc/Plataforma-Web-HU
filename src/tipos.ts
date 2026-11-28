@@ -70,3 +70,36 @@ export interface Interacao {
   paciente: Paciente | null;
   criadoEm: string;
 }
+
+export interface Resumo {
+  periodo: { de: string; ate: string };
+  consultas: {
+    total: number;
+    agendadas: number;
+    confirmadas: number;
+    canceladas: number;
+    percentualConfirmadas: number | null;
+    percentualCanceladas: number | null;
+  };
+  porMedico: { medico: string; especialidade: string; total: number; confirmadas: number; canceladas: number }[];
+  porEspecialidade: { especialidade: string; total: number; confirmadas: number; canceladas: number }[];
+  pedidos: {
+    total: number;
+    pendentes: number;
+    atendidos: number;
+    rejeitados: number;
+    remarcacao: number;
+    cancelamento: number;
+    listagem: number;
+    tempoMedioRespostaHoras: number | null;
+  };
+  atendimentos: {
+    total: number;
+    abertos: number;
+    emAndamento: number;
+    encerrados: number;
+    tempoMedioEncerramentoHoras: number | null;
+  };
+  notificacoes: { enviadas: number; pendentes: number; falharam: number };
+  atendentes: { nome: string; consultasAgendadas: number; pedidosTratados: number; atendimentosEncerrados: number }[];
+}
