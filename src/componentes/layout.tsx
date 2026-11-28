@@ -11,34 +11,39 @@ export default function Layout() {
   }
 
   return (
-    <>
-      <header className="topo">
-        <strong>HU · Agendamento de Retornos</strong>
+    <div className="estrutura">
+      <aside className="menu-lateral">
+        <strong className="marca">HU · Agendamento de Retornos</strong>
+
         <nav>
           <NavLink to="/pedidos">Pedidos</NavLink>
           <NavLink to="/consultas">Consultas</NavLink>
           <NavLink to="/pacientes">Pacientes</NavLink>
           <NavLink to="/atendimentos">Atendimentos</NavLink>
+
           {usuario?.perfil === "CHEFE" && (
             <>
+              <span className="grupo">Chefia</span>
               <NavLink to="/usuarios">Usuários</NavLink>
               <NavLink to="/catalogo">Médicos</NavLink>
               <NavLink to="/interacoes">Interações</NavLink>
+              <NavLink to="/relatorios">Relatórios</NavLink>
             </>
           )}
         </nav>
+
         <div className="usuario">
           <span>
-            {usuario?.nome} ({usuario?.perfil === "CHEFE" ? "Chefe" : "Atendente"})
+            {usuario?.nome}
+            <small>{usuario?.perfil === "CHEFE" ? "Chefe" : "Atendente"}</small>
           </span>
-          <button className="secundario" onClick={aoSair}>
-            Sair
-          </button>
+          <button onClick={aoSair}>Sair</button>
         </div>
-      </header>
+      </aside>
+
       <main>
         <Outlet />
       </main>
-    </>
+    </div>
   );
 }
