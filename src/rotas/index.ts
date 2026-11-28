@@ -7,6 +7,7 @@ import { consultasRotas } from "./consultas-rotas";
 import { interacoesRotas } from "./interacoes-rotas";
 import { pacientesRotas } from "./pacientes-rotas";
 import { pedidosRotas } from "./pedidos-rotas";
+import { relatoriosRotas } from "./relatorios-rotas";
 import { usuariosRotas } from "./usuarios-rotas";
 import { exigirAutenticacao } from "../middlewares/autenticacao";
 import { exigirPerfil } from "../middlewares/exigir-perfil";
@@ -33,6 +34,7 @@ rotas.use("/consultas", consultasRotas);
 rotas.use("/catalogo", catalogoRotas);
 rotas.use("/atendimentos", atendimentosRotas);
 
-// ---- Só o chefe (RF01, RF05, RF06, RF13, RF19) ----
+// ---- Só o chefe (RF01, RF05, RF06, RF13, RF19 e relatórios) ----
 rotas.use("/usuarios", exigirPerfil(Perfil.CHEFE), usuariosRotas);
 rotas.use("/interacoes", exigirPerfil(Perfil.CHEFE), interacoesRotas);
+rotas.use("/relatorios", exigirPerfil(Perfil.CHEFE), relatoriosRotas);
